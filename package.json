@@ -1,0 +1,129 @@
+{
+  "name": "tailwind-antd-react-kit",
+  "version": "1.5.6",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lambou/tailwind-antd-react-kit"
+  },
+  "homepage": "https://lambou.github.io/tailwind-antd-react-kit",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "clean": "rimraf dist",
+    "compile": "npm run clean && tsc && cross-env NODE_ENV=production babel src/components --out-dir dist --copy-files --extensions '.ts,.tsx' --ignore __tests__,spec.js,test.js,stories.js,__snapshots__",
+    "prepack": "npm run compile"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest",
+      "plugin:storybook/recommended"
+    ],
+    "overrides": [
+      {
+        "files": [
+          "**/*.stories.*"
+        ],
+        "rules": {
+          "import/no-anonymous-default-export": "off"
+        }
+      },
+      {
+        "files": [
+          "**/*.stories.*"
+        ],
+        "rules": {
+          "import/no-anonymous-default-export": "off"
+        }
+      }
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "dependencies": {
+    "moment": "^2.30.1",
+    "react-is": "^18.3.1"
+  },
+  "peerDependencies": {
+    "@ant-design/icons": ">= 4.7.0",
+    "@noreajs/common": "^1.1.4",
+    "antd": ">= 4.18.3",
+    "axios": ">= 0.24.0",
+    "backend-gateway": ">= 0.0.3",
+    "clsx": ">= 1.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^5.3.4",
+    "styled-components": ">= 5.3.3"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@babel/cli": "^7.29.7",
+    "@babel/core": "^7.29.16",
+    "@babel/preset-env": "^7.29.14",
+    "@babel/preset-react": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.16",
+    "@chromatic-com/storybook": "^5.6.0",
+    "@noreajs/common": "^1.1.4",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-mcp": "^10.6.9",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/react": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@types/react-is": "^18.3.1",
+    "@types/react-router-dom": "^5.3.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "antd": "^5.22.0",
+    "autoprefixer": "^10.7.1",
+    "axios": "^1.21.1",
+    "backend-gateway": "^0.0.3",
+    "babel-plugin-macros": "^3.1.0",
+    "clsx": "^2.1.1",
+    "cross-env": "^10.1.0",
+    "postcss": "^8.5.34",
+    "jsdom": "^26.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^5.3.4",
+    "rimraf": "^6.1.4",
+    "styled-components": "^6.7.0",
+    "tailwindcss": "^3.4.15",
+    "twin.macro": "^3.4.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "vite": "^8.4.0",
+    "storybook": "^10.6.9",
+    "eslint-plugin-storybook": "^10.6.9",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.65.1",
+    "web-vitals": "^6.2.3"
+  }
+}
