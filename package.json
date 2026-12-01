@@ -1,6 +1,10 @@
 {
   "name": "fox-ui-kit",
   "version": "0.1.0",
+  "funding": {
+    "type": "boosty",
+    "url": "https://boosty.to/fox_ui_kit/donate"
+  },
   "description": "Fox UI Kit: React components and design utilities built on Ant Design and Tailwind CSS.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

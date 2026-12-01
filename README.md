@@ -1,5 +1,7 @@
 # Fox UI Kit
 
+[![Support Fox UI Kit](https://shields.io)](https://boosty.to/fox_ui_kit/donate)
+
 > Компоненты React и дизайн-утилиты на базе Ant Design и Tailwind CSS.
 
 [![Storybook](https://github.com/OxY623/fox-ui-kit/actions/workflows/storybook.yml/badge.svg)](https://github.com/OxY623/fox-ui-kit/actions/workflows/storybook.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](./LICENSE)
@@ -24,7 +26,7 @@ npm install fox-ui-kit
 ```
 
 ```tsx
-import { CButton } from "fox-ui-kit";
+import { CButton } from 'fox-ui-kit';
 
 function Example() {
   return <CButton type="primary">Сохранить</CButton>;
@@ -48,9 +50,7 @@ function Example() {
 Tailwind — это подход «сначала классы-утилиты»: вместо отдельного CSS-правила для каждого элемента вы собираете оформление из небольших классов прямо в `className`.
 
 ```tsx
-<div className="flex items-center gap-3 rounded-lg bg-primary p-4 text-white">
-  Пример блока
-</div>
+<div className="flex items-center gap-3 rounded-lg bg-primary p-4 text-white">Пример блока</div>
 ```
 
 Например, `flex` включает flex-раскладку, `items-center` выравнивает содержимое по центру, `gap-3` задаёт промежуток, `p-4` — внутренний отступ, а `bg-primary` задаёт фон. В [tailwind.config.js](./tailwind.config.js) цвет `primary` настроен на `#7B61FF`.
@@ -63,8 +63,8 @@ const className = `bg-${color}-500`;
 
 // Хорошо: каждый вариант явно записан в исходнике.
 const colorClasses = {
-  blue: "bg-blue-500",
-  red: "bg-red-500",
+  blue: 'bg-blue-500',
+  red: 'bg-red-500',
 };
 ```
 
@@ -82,11 +82,11 @@ const colorClasses = {
 AntD — библиотека React-компонентов. Вы импортируете готовый компонент и задаёте его свойства:
 
 ```tsx
-import { Button, ConfigProvider, Input } from "antd";
+import { Button, ConfigProvider, Input } from 'antd';
 
 function FormExample() {
   return (
-    <ConfigProvider theme={{ token: { colorPrimary: "#6658e8", borderRadius: 10 } }}>
+    <ConfigProvider theme={{ token: { colorPrimary: '#6658e8', borderRadius: 10 } }}>
       <Input placeholder="Название проекта" />
       <Button type="primary">Создать</Button>
     </ConfigProvider>
@@ -101,11 +101,11 @@ function FormExample() {
 Обёртка — это React-компонент, который использует другой компонент внутри и задаёт ему повторно используемые правила. Например, [CButton](./src/components/button/CButton/index.tsx) оборачивает кнопку AntD:
 
 ```tsx
-import { CButton } from "fox-ui-kit";
+import { CButton } from 'fox-ui-kit';
 
-<CButton type="primary" onClick={() => console.log("Сохранено")}>
+<CButton type="primary" onClick={() => console.log('Сохранено')}>
   Сохранить
-</CButton>
+</CButton>;
 ```
 
 `CButton` сохраняет свойства AntD-кнопки (`type`, `onClick` и другие), передаёт `ref` и добавляет базовые Tailwind-классы. Так можно менять общие правила в одном месте, не теряя возможности использовать API исходной кнопки. Аналогично [CCard](./src/components/card/CCard/index.tsx) оборачивает карточку AntD и задаёт значения по умолчанию для заголовка и отступов.
@@ -117,15 +117,15 @@ import { CButton } from "fox-ui-kit";
 [DesignProvider](./src/components/providers/DesignProvider.tsx) передаёт начальные настройки дочерним компонентам через React Context. Благодаря этому не нужно передавать одни и те же свойства через каждый уровень дерева:
 
 ```tsx
-import DesignProvider from "fox-ui-kit/providers/DesignProvider";
-import { Flex } from "fox-ui-kit";
+import DesignProvider from 'fox-ui-kit/providers/DesignProvider';
+import { Flex } from 'fox-ui-kit';
 
-<DesignProvider initial={{ flexProps: { gap: "1rem", items: "center" } }}>
+<DesignProvider initial={{ flexProps: { gap: '1rem', items: 'center' } }}>
   <Flex>
     <span>Эти элементы используют общие настройки Flex</span>
     <span>Локальные свойства Flex могут их переопределить</span>
   </Flex>
-</DesignProvider>
+</DesignProvider>;
 ```
 
 Коротко: используйте **AntD** для готового интерактивного элемента, **Tailwind** для локального оформления, а **обёртку** — когда проекту нужны общие настройки или удобный API поверх базового компонента.
@@ -154,3 +154,9 @@ npm run build-storybook # собрать Storybook
 ## License
 
 This project is distributed under the MIT License. See [LICENSE](./LICENSE) for the license text and [NOTICE](./NOTICE) for the project's origin and attribution.
+
+## 💖 Поддержка проекта
+
+Если **Fox UI Kit** экономит вам время и помогает в разработке, вы можете поддержать развитие библиотеки и выход новых компонентов:
+
+👉 **[Поддержать автора на Boosty](https://boosty.to/fox_ui_kit/donate)**
