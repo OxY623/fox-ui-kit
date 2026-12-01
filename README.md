@@ -1,28 +1,134 @@
-# tailwind-antd-react-kit
+# Fox UI Kit
 
-> UI Components and helpers for frontend development using Tailwind + Ant Design and React.js
+> Компоненты React и дизайн-утилиты на базе Ant Design и Tailwind CSS.
 
-[![NPM](https://img.shields.io/npm/v/tailwind-antd-react-kit.svg)](https://www.npmjs.com/package/tailwind-antd-react-kit) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
+[![Storybook](https://github.com/OxY623/fox-ui-kit/actions/workflows/storybook.yml/badge.svg)](https://github.com/OxY623/fox-ui-kit/actions/workflows/storybook.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](./LICENSE)
 
-## Install
+## Разработка
 
 ```bash
-npm install --save tailwind-antd-react-kit
+git clone https://github.com/OxY623/fox-ui-kit.git
+cd fox-ui-kit
+npm ci
+npm run storybook
 ```
 
-## Usage
+Storybook показывает компоненты, их свойства и интерактивные варианты. Опубликованная документация: [Fox UI Kit Storybook](https://oxy623.github.io/fox-ui-kit/).
+
+## Установка пакета
+
+После публикации в npm установите библиотеку:
+
+```bash
+npm install fox-ui-kit
+```
 
 ```tsx
-import React, { Component } from "react";
+import { CButton } from "fox-ui-kit";
 
-import { MyComponent } from ;
-
-class Example extends Component {
-  render() {
-    return <MyComponent />;
-  }
+function Example() {
+  return <CButton type="primary">Сохранить</CButton>;
 }
 ```
+
+## Учебник: Tailwind, Ant Design и обёртки
+
+### Как устроен интерфейс
+
+В проекте есть три разных слоя:
+
+1. **Tailwind CSS** — короткие CSS-классы для отступов, цветов, размеров и раскладки.
+2. **Ant Design (AntD)** — готовые React-компоненты с поведением: кнопки, поля ввода, таблицы и другие элементы.
+3. **Обёртки проекта** — собственные компоненты вроде `CButton` и `Flex`, которые добавляют общие настройки или упрощают стандартные компоненты.
+
+Их можно использовать вместе, но это не одно и то же. Tailwind отвечает за стили, AntD предоставляет готовые элементы интерфейса, а обёртки адаптируют их под соглашения проекта.
+
+### Tailwind с нуля
+
+Tailwind — это подход «сначала классы-утилиты»: вместо отдельного CSS-правила для каждого элемента вы собираете оформление из небольших классов прямо в `className`.
+
+```tsx
+<div className="flex items-center gap-3 rounded-lg bg-primary p-4 text-white">
+  Пример блока
+</div>
+```
+
+Например, `flex` включает flex-раскладку, `items-center` выравнивает содержимое по центру, `gap-3` задаёт промежуток, `p-4` — внутренний отступ, а `bg-primary` задаёт фон. В [tailwind.config.js](./tailwind.config.js) цвет `primary` настроен на `#7B61FF`.
+
+На этапе сборки Tailwind находит используемые классы в файлах, перечисленных в `content` в [tailwind.config.js](./tailwind.config.js), и генерирует для них CSS. Поэтому пишите полные имена классов в исходниках. Не собирайте их динамически по кусочкам:
+
+```tsx
+// Плохо: Tailwind может не найти полный класс при сканировании.
+const className = `bg-${color}-500`;
+
+// Хорошо: каждый вариант явно записан в исходнике.
+const colorClasses = {
+  blue: "bg-blue-500",
+  red: "bg-red-500",
+};
+```
+
+Адаптивные и интерактивные варианты задаются префиксами, например `md:flex-row` применяет раскладку начиная с среднего размера экрана, а `hover:bg-blue-700` меняет фон при наведении.
+
+Настройка проходит через две точки:
+
+- [postcss.config.js](./postcss.config.js) запускает Tailwind и Autoprefixer во время обработки CSS.
+- [src/index.css](./src/index.css) подключает глобальные CSS-слои Tailwind. Этот файл импортируется в [src/index.tsx](./src/index.tsx), поэтому стили доступны всему приложению.
+
+В текущем демо часть экранов, включая дашборд, оформлена обычным CSS в `App.css`; Tailwind-классы используются в компонентах и примерах Storybook. Это нормальный вариант: Tailwind не требует переписывать весь CSS.
+
+### Ant Design с нуля
+
+AntD — библиотека React-компонентов. Вы импортируете готовый компонент и задаёте его свойства:
+
+```tsx
+import { Button, ConfigProvider, Input } from "antd";
+
+function FormExample() {
+  return (
+    <ConfigProvider theme={{ token: { colorPrimary: "#6658e8", borderRadius: 10 } }}>
+      <Input placeholder="Название проекта" />
+      <Button type="primary">Создать</Button>
+    </ConfigProvider>
+  );
+}
+```
+
+`Button` и `Input` отвечают не только за внешний вид, но и за поведение, доступность и обработку состояний. `ConfigProvider` передаёт настройки темы вложенным компонентам AntD. В демо-приложении он также переключает алгоритм светлой и тёмной темы в [src/App.tsx](./src/App.tsx). Сброс стилей AntD подключён в [src/index.css](./src/index.css).
+
+### Зачем нужны обёртки
+
+Обёртка — это React-компонент, который использует другой компонент внутри и задаёт ему повторно используемые правила. Например, [CButton](./src/components/button/CButton/index.tsx) оборачивает кнопку AntD:
+
+```tsx
+import { CButton } from "fox-ui-kit";
+
+<CButton type="primary" onClick={() => console.log("Сохранено")}>
+  Сохранить
+</CButton>
+```
+
+`CButton` сохраняет свойства AntD-кнопки (`type`, `onClick` и другие), передаёт `ref` и добавляет базовые Tailwind-классы. Так можно менять общие правила в одном месте, не теряя возможности использовать API исходной кнопки. Аналогично [CCard](./src/components/card/CCard/index.tsx) оборачивает карточку AntD и задаёт значения по умолчанию для заголовка и отступов.
+
+Не все обёртки проекта основаны на AntD. Например, [Flex](./src/components/disposition/Flex/index.tsx) — собственный компонент раскладки: свойства `direction`, `items`, `justify` и `gap` превращаются в CSS-стили, а в `className` при желании можно добавить Tailwind-классы.
+
+### Общие значения через DesignProvider
+
+[DesignProvider](./src/components/providers/DesignProvider.tsx) передаёт начальные настройки дочерним компонентам через React Context. Благодаря этому не нужно передавать одни и те же свойства через каждый уровень дерева:
+
+```tsx
+import DesignProvider from "fox-ui-kit/providers/DesignProvider";
+import { Flex } from "fox-ui-kit";
+
+<DesignProvider initial={{ flexProps: { gap: "1rem", items: "center" } }}>
+  <Flex>
+    <span>Эти элементы используют общие настройки Flex</span>
+    <span>Локальные свойства Flex могут их переопределить</span>
+  </Flex>
+</DesignProvider>
+```
+
+Коротко: используйте **AntD** для готового интерактивного элемента, **Tailwind** для локального оформления, а **обёртку** — когда проекту нужны общие настройки или удобный API поверх базового компонента.
 
 ## Разработка проекта
 
@@ -39,24 +145,12 @@ npm run build-storybook # собрать Storybook
 
 Для опубликованных компонентов React и UI-библиотеки объявлены как `peerDependencies`: приложение, подключающее пакет, должно установить эти зависимости. Компоненты маршрутизации пока рассчитаны на React Router 5 — они используют `Route`, `Redirect` и `render`; переход на Router 7 потребует отдельного изменения API компонентов.
 
-## Showcase
+## Документация и публикация
 
-Import the component
+Истории компонентов доступны в [Storybook](https://oxy623.github.io/fox-ui-kit/). GitHub Actions тестирует проект, собирает Storybook и публикует его в GitHub Pages при каждом push в `main`.
 
-```typescript
-import { HeroCardImageRight } from 'tailwind-antd-react-kit';
-```
-
-[![tark-hero.png](https://i.postimg.cc/tT6nZ79H/tark-hero.png)](https://postimg.cc/G8cm6LBM)
-
-[![tark-hero-dark-inclined.png](https://i.postimg.cc/Bbc8py8Y/tark-hero-dark-inclined.png)](https://postimg.cc/QKCxxfJ1)
-
-[![tark-hero-default-inclined.png](https://i.postimg.cc/h497KJCL/tark-hero-default-inclined.png)](https://postimg.cc/CdxKNKp5)
-
-## Docs
-
-[Documentation available here](https://lambou.github.io/tailwind-antd-react-kit)
+Для первой публикации откройте [Settings → Pages](https://github.com/OxY623/fox-ui-kit/settings/pages) и выберите **GitHub Actions** в качестве источника публикации.
 
 ## License
 
-MIT © [lambou](https://github.com/lambou)
+This project is distributed under the MIT License. See [LICENSE](./LICENSE) for the license text and [NOTICE](./NOTICE) for the project's origin and attribution.

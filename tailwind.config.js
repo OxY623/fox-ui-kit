@@ -1,7 +1,9 @@
 module.exports = {
+  // Tailwind ищет в этих файлах имена классов, которые нужно включить в итоговый CSS.
   content: ['./src/**/*.{js,jsx,ts,tsx}', './index.html'],
   theme: {
     extend: {
+      // extend добавляет проектные цвета, не заменяя стандартную палитру Tailwind.
       colors: {
         primary: {
           DEFAULT: '#7B61FF',

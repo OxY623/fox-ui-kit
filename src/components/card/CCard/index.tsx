@@ -7,6 +7,7 @@ export declare type CCardProps = CardProps & {
   titleSuffix?: React.ReactNode
 }
 
+// Обёртка задаёт общие отступы и позволяет добавить иконку/дополнение к заголовку.
 const CCard: React.FC<CCardProps> = (props) => {
   // explode props
   const {

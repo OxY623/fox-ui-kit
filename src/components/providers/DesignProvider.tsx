@@ -88,6 +88,7 @@ const DesignProvider: React.FC<IDesignProviderProps> = (props) => {
       },
     },
   });
+  // Context раздаёт настройки и dispatch вложенным компонентам без prop drilling.
   return (
     <designContext.Provider
       value={{

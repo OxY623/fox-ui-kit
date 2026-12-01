@@ -1,18 +1,22 @@
 {
-  "name": "tailwind-antd-react-kit",
-  "version": "1.5.6",
+  "name": "fox-ui-kit",
+  "version": "0.1.0",
+  "description": "Fox UI Kit: React components and design utilities built on Ant Design and Tailwind CSS.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "license": "MIT",
   "private": false,
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "NOTICE"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/lambou/tailwind-antd-react-kit"
+    "url": "git+https://github.com/OxY623/fox-ui-kit.git"
   },
-  "homepage": "https://lambou.github.io/tailwind-antd-react-kit",
+  "homepage": "https://oxy623.github.io/fox-ui-kit/",
   "scripts": {
     "start": "vite",
     "dev": "vite",

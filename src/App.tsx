@@ -37,10 +37,10 @@ type Project = {
 
 const initialProjects: Project[] = [
   {
-    name: 'Atlas Design System',
-    description: 'Библиотека интерфейсов',
-    icon: 'A',
-    color: 'violet',
+    name: 'Fox UI Kit',
+    description: 'Компонентная библиотека',
+    icon: 'F',
+    color: 'fox',
     updated: '5 минут назад',
     status: 'В работе',
     progress: 72,
@@ -88,7 +88,7 @@ const navigation = [
 function App() {
   const [mode, setMode] = useState<ThemeMode>(() => {
     try {
-      return window.localStorage.getItem('atlas-theme') === 'dark' ? 'dark' : 'light';
+      return window.localStorage.getItem('fox-ui-theme') === 'dark' ? 'dark' : 'light';
     } catch {
       return 'light';
     }
@@ -107,7 +107,7 @@ function App() {
     const nextMode = isDark ? 'light' : 'dark';
     setMode(nextMode);
     try {
-      window.localStorage.setItem('atlas-theme', nextMode);
+      window.localStorage.setItem('fox-ui-theme', nextMode);
     } catch {
       // The selected theme still works for this session when storage is unavailable.
     }
@@ -134,7 +134,7 @@ function App() {
       theme={{
         algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
         token: {
-          colorPrimary: '#6658e8',
+            colorPrimary: isDark ? '#f09169' : '#d65e37',
           borderRadius: 10,
           fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           controlHeight: 40,
@@ -143,16 +143,21 @@ function App() {
     >
       <div className={`workspace ${isDark ? 'theme-dark' : 'theme-light'}`}>
         <aside className="sidebar">
-          <a className="brand" href="#overview" aria-label="Atlas — на главную">
-            <span className="brand-mark"><span /></span>
-            <span className="brand-name">atlas<span>.</span></span>
+          <a className="brand" href="#overview" aria-label="Fox UI Kit — на главную">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" focusable="false">
+                <path d="M5 6 16 13 20 11 24 13 35 6 32 26 20 36 8 26Z" fill="currentColor" />
+                <path d="m12 19 5 2-5 2Zm16 0-5 2 5 2Zm-11 8 3 2 3-2-3 5Z" fill="#9e3f24" />
+              </svg>
+            </span>
+            <span className="brand-name">fox<span>kit</span></span>
           </a>
 
           <button className="workspace-switcher" type="button">
-            <span className="workspace-avatar">N</span>
+            <span className="workspace-avatar">F</span>
             <span className="workspace-switcher-copy">
               <span className="eyebrow">Рабочее пространство</span>
-              <span className="workspace-title">Northstar Studio</span>
+              <span className="workspace-title">Fox Design Studio</span>
             </span>
             <span className="switcher-chevron">⌄</span>
           </button>
@@ -214,7 +219,7 @@ function App() {
         <main className="main-panel" id="overview">
           <header className="topbar">
             <div className="breadcrumbs">
-              <span>Northstar Studio</span>
+              <span>Fox Design Studio</span>
               <span className="breadcrumb-separator">/</span>
               <strong>{activeSection}</strong>
             </div>
@@ -246,8 +251,8 @@ function App() {
             <section className="welcome-row">
               <div>
                 <div className="date-line"><span className="date-indicator" /> ВТОРНИК, 14 МАЯ 2024</div>
-                <h1>Хороший день для <span>больших идей.</span></h1>
-                <p className="welcome-subtitle">Вот что происходит в вашей команде сегодня.</p>
+                <h1>Интерфейсы с <span>лисьим характером.</span></h1>
+                <p className="welcome-subtitle">Компоненты, проекты и идеи команды Fox — в одном месте.</p>
               </div>
               <Button className="create-button" icon={<PlusOutlined />} onClick={addProject} type="primary">
                 Новый проект
@@ -258,11 +263,11 @@ function App() {
               <article className="metric-card">
                 <div className="metric-topline">
                   <span className="metric-label">Активные проекты</span>
-                  <span className="metric-icon metric-icon-violet"><FolderOpenOutlined /></span>
+                  <span className="metric-icon metric-icon-fox"><FolderOpenOutlined /></span>
                 </div>
                 <div className="metric-value">08 <span className="metric-change"><ArrowUpOutlined /> 2</span></div>
                 <div className="metric-footnote">по сравнению с прошлым месяцем</div>
-                <div className="metric-sparkline sparkline-violet"><span /></div>
+                <div className="metric-sparkline sparkline-fox"><span /></div>
               </article>
               <article className="metric-card">
                 <div className="metric-topline">
@@ -345,8 +350,8 @@ function App() {
                   </div>
                   <div className="activity-list">
                     <div className="activity-item">
-                      <Avatar className="activity-avatar activity-avatar-violet">АК</Avatar>
-                      <div className="activity-copy"><p><strong>Алексей Ким</strong> обновил <b>Atlas Design System</b></p><span><ClockCircleOutlined /> 12 минут назад</span></div>
+                      <Avatar className="activity-avatar activity-avatar-fox">АК</Avatar>
+                      <div className="activity-copy"><p><strong>Алексей Ким</strong> обновил <b>Fox UI Kit</b></p><span><ClockCircleOutlined /> 12 минут назад</span></div>
                     </div>
                     <div className="activity-item">
                       <Avatar className="activity-avatar activity-avatar-orange">ЕК</Avatar>
@@ -386,7 +391,7 @@ function App() {
             </section>
 
             <footer className="page-footer">
-              <span>© 2024 Atlas Workspace</span>
+              <span>© 2026 Fox UI Kit</span>
               <span className="footer-links"><a href="#help">Центр помощи</a><a href="#privacy">Конфиденциальность</a><a href="#status"><i /> Все системы работают</a></span>
             </footer>
           </div>

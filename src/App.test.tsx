@@ -4,7 +4,8 @@ import App from './App';
 test('renders the workspace dashboard and switches themes', () => {
   render(<App />);
 
-  expect(screen.getByRole('heading', { name: /хороший день для больших идей/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /fox ui kit/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /интерфейсы с лисьим характером/i })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: /включить тёмную тему/i }));
 

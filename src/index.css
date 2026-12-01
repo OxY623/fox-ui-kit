@@ -1,5 +1,7 @@
+/* Сначала базовый reset для компонентов Ant Design. */
 @import "antd/dist/reset.css";
 
+/* Tailwind обрабатывает файлы в эти три CSS-слоя при сборке. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

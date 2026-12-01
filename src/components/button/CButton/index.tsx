@@ -5,6 +5,7 @@ import React from "react";
 
 export declare type CButtonProps = ButtonProps & {};
 
+// Сохраняем API и ref кнопки AntD, добавляя общие классы Tailwind проекта.
 const CButton = React.forwardRef<
   HTMLButtonElement | HTMLAnchorElement,
   CButtonProps

@@ -118,6 +118,7 @@ const Flex = React.forwardRef<HTMLDivElement, FlexProps>((props, ref) => {
     ...restProps
   } = Obj.mergeStrict(props, flexProps ?? {}, "left");
 
+  // Пропсы конкретного Flex перекрывают общие значения, пришедшие из DesignProvider.
   return React.createElement(as ?? "div", {
     ref: ref,
     className: className,
