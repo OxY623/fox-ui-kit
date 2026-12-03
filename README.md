@@ -1,6 +1,12 @@
 # Fox UI Kit
 
-[![Support Fox UI Kit](https://cdn.simpleicons.org/buymeacoffee)](https://boosty.to/fox_ui_kit/donate)
+<p align="center">
+  <a href="https://boosty.to/fox_ui_kit/donate" target="_blank">
+    <img src="[https://simpleicons.org](https://cdn.simpleicons.org/buymeacoffee)" alt="Support Fox UI Kit" width="36" height="36" />
+    <br />
+    <b>Support Fox UI Kit on Boosty</b>
+  </a>
+</p>
 
 > Компоненты React и дизайн-утилиты на базе Ant Design и Tailwind CSS.
 
