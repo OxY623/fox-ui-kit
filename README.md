@@ -1,6 +1,6 @@
 # Fox UI Kit
 
-<p align="center">
+<p align="left">
   <a href="https://boosty.to/fox_ui_kit/donate" target="_blank">
     <img src="https://cdn.simpleicons.org/buymeacoffee" alt="Support Fox UI Kit" width="36" height="36" />
     <br />
