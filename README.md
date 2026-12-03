@@ -1,6 +1,6 @@
 # Fox UI Kit
 
-[![Support Fox UI Kit]([https://shields.io](https://png.pngtree.com/png-clipart/20230111/original/pngtree-donation-box-and-charity-concept-png-image_8902949.png))](https://boosty.to/fox_ui_kit/donate)
+[![Support Fox UI Kit](https://shields.io](https://cdn-icons-png.flaticon.com/512/66/66186.png)](https://boosty.to/fox_ui_kit/donate)
 
 > Компоненты React и дизайн-утилиты на базе Ant Design и Tailwind CSS.
 
