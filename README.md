@@ -1,6 +1,6 @@
 # Fox UI Kit
 
-[![Support Fox UI Kit](https://cdn-icons-png.flaticon.com/512/66/66186.png)](https://boosty.to/fox_ui_kit/donate)
+[![Support Fox UI Kit](https://cdn.simpleicons.org/buymeacoffee)](https://boosty.to/fox_ui_kit/donate)
 
 > Компоненты React и дизайн-утилиты на базе Ant Design и Tailwind CSS.
 
