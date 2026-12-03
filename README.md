@@ -4,7 +4,7 @@
   <a href="https://boosty.to/fox_ui_kit/donate" target="_blank">
     <img src="https://cdn.simpleicons.org/buymeacoffee" alt="Support Fox UI Kit" width="36" height="36" />
     <br />
-    <b>Support Fox UI Kit on Boosty</b>
+    <b>Support<br/>Fox UI Kit <br/>on Boosty</b>
   </a>
 </p>
 
