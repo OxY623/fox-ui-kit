@@ -18,7 +18,8 @@
     "moduleResolution": "bundler",
     "types": [
       "node",
-      "vite/client"
+      "vite/client",
+      "vitest/globals"
     ],
     "resolveJsonModule": true,
     "isolatedModules": true,
