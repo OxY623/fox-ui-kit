@@ -1,7 +1,8 @@
-import type { Preview } from '@storybook/react-vite'
-import { ConfigProvider, theme } from 'antd'
-import { BrowserRouter } from 'react-router-dom'
-import '../src/index.css'
+import type { Preview } from '@storybook/react-vite';
+import { ConfigProvider, theme } from 'antd';
+import { BrowserRouter } from 'react-router-dom';
+import { foxColors } from '../src/components/theme/colors';
+import '../src/index.css';
 
 const preview: Preview = {
   decorators: [
@@ -9,7 +10,7 @@ const preview: Preview = {
       <ConfigProvider
         theme={{
           algorithm: theme.defaultAlgorithm,
-          token: { colorPrimary: '#d65e37', borderRadius: 10 },
+          token: { colorPrimary: foxColors.primary.DEFAULT, borderRadius: 10 },
         }}
       >
         <BrowserRouter>
@@ -36,8 +37,8 @@ const preview: Preview = {
     },
     controls: {
       matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
+        color: /(background|color)$/i,
+        date: /Date$/i,
       },
     },
   },
