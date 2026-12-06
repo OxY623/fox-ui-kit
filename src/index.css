@@ -1,21 +1,42 @@
 /* Сначала базовый reset для компонентов Ant Design. */
-@import "antd/dist/reset.css";
+@import 'antd/dist/reset.css';
 
 /* Tailwind обрабатывает файлы в эти три CSS-слоя при сборке. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .notification-button {
+    position: relative;
+    /* display: grid;
+    place-items: center; */
+    width: 32px;
+    height: 34px;
+    padding: 0; /* Обязательно, иначе браузер добавит стандартные отступы кнопки! */
+    border: 0;
+    background: transparent;
+    color: var(--muted-strong, #6b7280); /* Запасной цвет, если переменная не найдена */
+    cursor: pointer;
+    font-size: 15px;
+  }
+}
+
 body {
-    min-width: 320px;
-    margin: 0;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #202239;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  min-width: 320px;
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #202239;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
 input {
-    font: inherit;
+  font: inherit;
 }
