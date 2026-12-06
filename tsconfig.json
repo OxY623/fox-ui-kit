@@ -28,5 +28,12 @@
     "outDir": "dist",
     "sourceMap": false,
   },
-  "include": ["src/components/**/*", "src/vite-env.d.ts"]
+  "include": ["src/components/**/*", "src/vite-env.d.ts"],
+  "exclude": [
+    "src/components/**/__tests__/**",
+    "src/components/**/*.spec.*",
+    "src/components/**/*.test.*",
+    "src/components/**/*.stories.*",
+    "src/components/**/__snapshots__/**"
+  ]
 }

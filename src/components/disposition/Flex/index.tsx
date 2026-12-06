@@ -1,4 +1,4 @@
-import React, { ReactHTML, useContext } from "react";
+import React, { useContext } from "react";
 import { Property } from "csstype";
 import { designContext } from "../../providers/DesignProvider";
 import { Obj } from "@noreajs/common";
@@ -14,7 +14,7 @@ export type FlexProps = Omit<React.HTMLAttributes<HTMLElement>, "style"> & {
    *
    * @default div
    */
-  as?: keyof ReactHTML;
+  as?: keyof React.JSX.IntrinsicElements;
 
   /**
    * Use `inline-flex` instead of flex.

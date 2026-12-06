@@ -1,4 +1,4 @@
-import React, { ReactHTML, useContext } from "react";
+import React, { useContext } from "react";
 import { Property } from "csstype";
 import { designContext } from "../../providers/DesignProvider";
 import { Obj } from "@noreajs/common";
@@ -9,7 +9,7 @@ export type FlexItemProps = Omit<React.HTMLAttributes<HTMLElement>, "style"> & {
    *
    * @default div
    */
-  as?: keyof ReactHTML;
+  as?: keyof React.JSX.IntrinsicElements;
 
   /**
    * By default, flex items are laid out in the source order. However, the order property controls the order in which they appear in the flex container.

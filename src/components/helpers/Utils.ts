@@ -1,5 +1,5 @@
 import { RcFile } from 'antd/lib/upload'
-import { useReducer, Reducer } from 'react'
+import { useReducer } from 'react'
 import React from 'react'
 import moment, { MomentInput } from 'moment'
 import { Obj } from '@noreajs/common'
@@ -116,7 +116,7 @@ export function useInitReducer<
       stateFn?: (state: StateType) => Partial<StateType>
       [key: string]: any
     }
-  ) {
+  ): StateType {
     const newState =
       action.state ?? (action.stateFn ? action.stateFn(state) : undefined)
 
@@ -133,17 +133,7 @@ export function useInitReducer<
     }
   }
 
-  const [state, dispatch] = useReducer<
-    Reducer<
-      StateType,
-      {
-        type: 'updateState' | ActionList
-        state?: Partial<StateType>
-        stateFn?: (state: StateType) => Partial<StateType>
-        [key: string]: any
-      }
-    >
-  >(reducer, data.initialState)
+  const [state, dispatch] = useReducer(reducer, data.initialState)
   return [state, dispatch, React.createContext({ state, dispatch })]
 }
 

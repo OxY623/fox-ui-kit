@@ -3,6 +3,7 @@ module.exports = function (api) {
 
     const presets = ["@babel/preset-typescript", "@babel/preset-env", "@babel/preset-react"];
     return {
-        presets
+        presets,
+        ignore: ["**/*.d.ts", "**/__tests__/**", "**/*.spec.*", "**/*.test.*", "**/*.stories.*", "**/__snapshots__/**"]
     };
 }

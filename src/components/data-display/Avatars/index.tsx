@@ -1,7 +1,7 @@
 import { Obj } from "@noreajs/common";
 import clsx from "clsx";
 import PropTypes from "prop-types";
-import React, { ReactHTML, useContext } from "react";
+import React, { useContext } from "react";
 import { designContext } from "../../providers/DesignProvider";
 
 export type AvatarsProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -10,7 +10,7 @@ export type AvatarsProps = React.HTMLAttributes<HTMLDivElement> & {
    *
    * @default div
    */
-  as?: keyof ReactHTML;
+  as?: keyof React.JSX.IntrinsicElements;
 
   /**
    * Avatars's container class
