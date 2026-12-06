@@ -7,6 +7,9 @@
 /storybook-static
 /.pnp
 .pnp.js
+.npmrc
+/.npmrc
+~/.npmrc
 
 # testing
 /coverage
