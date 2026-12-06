@@ -8,7 +8,7 @@
 
 `react-is` и `moment` остаются обычными зависимостями, потому что их вызывают опубликованные компоненты. Стили компонентов теперь написаны на CSS, поэтому `twin.macro` и его Babel macros plugin больше не нужны. Демонстрационное приложение не собирает метрики `web-vitals`.
 
-Для маршрутизации оставлена последняя версия ветки React Router 5. Компоненты `PrivateRoute` и `GuestRoute` используют `Route`, `Redirect` и `render` из этой ветки; React Router 7 несовместим с их текущим API. Версии React и React DOM в peer-зависимостях согласованы с используемой версией React 18.
+Для маршрутизации используется React Router 7. `PrivateRoute` и `GuestRoute` работают как layout routes с `Outlet` и `Navigate`; декларации типов входят в сам React Router, поэтому отдельный `@types/react-router-dom` не нужен. Версии React и React DOM в peer-зависимостях согласованы с используемой версией React 18.
 
 Для демонстрационного приложения используется Vite, для тестов — Vitest, а для библиотеки — Babel с генерацией TypeScript-деклараций.
 

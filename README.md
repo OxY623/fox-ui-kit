@@ -149,7 +149,25 @@ npm run storybook       # открыть Storybook
 npm run build-storybook # собрать Storybook
 ```
 
-Для опубликованных компонентов React и UI-библиотеки объявлены как `peerDependencies`: приложение, подключающее пакет, должно установить эти зависимости. Компоненты маршрутизации пока рассчитаны на React Router 5 — они используют `Route`, `Redirect` и `render`; переход на Router 7 потребует отдельного изменения API компонентов.
+Для опубликованных компонентов React, Ant Design и React Router объявлены как `peerDependencies`: приложение, подключающее пакет, должно установить эти зависимости. `PrivateRoute` и `GuestRoute` совместимы с React Router 7 и используются как layout routes внутри `Routes`:
+
+```tsx
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { GuestRoute, PrivateRoute } from 'fox-ui-kit';
+
+<BrowserRouter>
+  <Routes>
+    <Route element={<PrivateRoute authenticated={isAuthenticated} />}>
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Route>
+    <Route element={<GuestRoute authenticated={isAuthenticated} />}>
+      <Route path="/login" element={<Login />} />
+    </Route>
+  </Routes>
+</BrowserRouter>;
+```
+
+Для маршрутов без вложенных `Route` guard-компоненты также принимают `children`. Свойство `redirectUrl` задаёт путь перенаправления; по умолчанию закрытый маршрут ведёт на `/login`, а гостевой — на `/`.
 
 ## Документация и публикация
 
