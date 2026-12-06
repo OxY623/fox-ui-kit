@@ -3,15 +3,15 @@ import { Modal } from 'antd'
 import { ModalProps } from 'antd/lib/modal'
 import CustomSpace from '../../disposition/FlexSpace'
 import styled from 'styled-components'
-import tw from 'twin.macro'
 
 const SModal = styled(Modal)`
   .ant-modal-content {
-    ${tw`rounded-lg!`}
+    border-radius: 0.5rem !important;
   }
 
   .ant-modal-content .ant-modal-header {
-    ${tw`rounded-t-lg!`}
+    border-top-left-radius: 0.5rem !important;
+    border-top-right-radius: 0.5rem !important;
   }
 `
 

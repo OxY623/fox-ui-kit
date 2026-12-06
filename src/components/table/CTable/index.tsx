@@ -4,11 +4,11 @@ import clsx from "clsx";
 import React from "react";
 import styled from "styled-components";
 
-import tw from "twin.macro";
-
 const STable = styled(Table<any>)`
   .ant-table-thead > tr > th {
-    ${tw`bg-transparent border-gray-100 border-b-4`}
+    background-color: transparent;
+    border-color: #f3f4f6;
+    border-bottom-width: 4px;
   }
 `;
 

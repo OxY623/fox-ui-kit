@@ -10,6 +10,4 @@ export * from "./layout";
 export * from "./router";
 export * from "./table";
 export * from "./data-display";
-export * from "./helpers";
-export * from "./interfaces";
 export * from "./ready-to-use";

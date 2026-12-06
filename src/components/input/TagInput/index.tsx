@@ -70,18 +70,19 @@ export const TagInputValidators = {
  * Value tag component
  * @param props properties
  */
-const ValueTag: React.FC<TagProps> = (props) => {
+const ValueTag = React.forwardRef<HTMLSpanElement, TagProps>((props, ref) => {
   const { children, className, ...restProps } = props;
 
   return (
     <Tag
+      ref={ref}
       className={clsx([className, "inline-flex items-center cursor-pointer"])}
       {...restProps}
     >
       {children}
     </Tag>
   );
-};
+});
 
 export declare type TagInputProps = Omit<
   React.SelectHTMLAttributes<HTMLInputElement>,

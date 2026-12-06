@@ -28,7 +28,5 @@
     "outDir": "dist",
     "sourceMap": false,
   },
-  "include": [
-    "src/components/**/*", "src/types.d.ts",
-  ]
+  "include": ["src/components/**/*", "src/vite-env.d.ts"]
 }

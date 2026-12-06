@@ -2,11 +2,10 @@ import { AutoComplete } from "antd";
 import { AutoCompleteProps } from "antd/lib/auto-complete";
 import React from "react";
 import styled from "styled-components";
-import tw from "twin.macro";
 
 const SAutocomplete = styled(AutoComplete)`
   .ant-select-selector {
-    ${tw`border-none`}
+    border: none;
   }
 `;
 
