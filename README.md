@@ -23,12 +23,73 @@ npm run storybook
 
 Storybook показывает компоненты, их свойства и интерактивные варианты. Опубликованная документация: [Fox UI Kit Storybook](https://oxy623.github.io/fox-ui-kit/).
 
-## Установка пакета
+## Быстрый старт нового проекта
 
-После публикации в npm установите библиотеку:
+Создайте приложение на Vite и React + TypeScript:
 
 ```bash
-npm install fox-ui-kit
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+```
+
+Нужен Node.js `20.19+` или `22.12+`.
+
+Установите библиотеку и её peer-зависимости. Для стартового шаблона используем Ant Design 5:
+
+```bash
+npm install fox-ui-kit antd@^5 @ant-design/icons @noreajs/common@^1.1.4 backend-gateway@^0.0.3 axios clsx react-router-dom@^7 styled-components
+npm install -D tailwindcss@^3 postcss autoprefixer
+```
+
+Добавьте в `tailwind.config.cjs` сканирование классов из библиотеки:
+
+```js
+module.exports = {
+  content: [
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
+    './node_modules/fox-ui-kit/dist/**/*.{js,mjs}',
+  ],
+  theme: {
+    extend: {
+      colors: { primary: { DEFAULT: '#7B61FF' } },
+    },
+  },
+  plugins: [],
+};
+```
+
+Создайте `postcss.config.cjs`, чтобы Tailwind обрабатывался при сборке:
+
+```js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+```
+
+В `src/index.css` подключите Tailwind:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+В `src/main.tsx` импортируйте reset Ant Design и свой CSS:
+
+```tsx
+import 'antd/dist/reset.css';
+import './index.css';
+```
+
+Теперь запускайте проект и используйте компоненты:
+
+```bash
+npm run dev
 ```
 
 ```tsx
@@ -38,6 +99,8 @@ function Example() {
   return <CButton type="primary">Сохранить</CButton>;
 }
 ```
+
+Полностью настроенный шаблон проекта с теми же шагами находится в [`templates/vite-react-ts`](./templates/vite-react-ts/README.md).
 
 ## Учебник: Tailwind, Ant Design и обёртки
 
