@@ -1,7 +1,9 @@
 import React, { useContext } from "react";
 import { Property } from "csstype";
 import { designContext } from "../../providers/DesignProvider";
-import { Obj } from "@noreajs/common";
+import NoreajsCommon from "@noreajs/common";
+
+const { Obj } = NoreajsCommon
 
 export type FlexItemProps = Omit<React.HTMLAttributes<HTMLElement>, "style"> & {
   /**

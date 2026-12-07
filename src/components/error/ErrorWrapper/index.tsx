@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button } from "antd";
+import { Button, Spin, type ButtonProps, type SpinProps } from "antd";
 import {
   WarningOutlined,
   LeftOutlined,
@@ -7,8 +7,6 @@ import {
 } from "@ant-design/icons";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
-import Spin, { SpinProps } from "antd/lib/spin";
-import { ButtonProps } from "antd/lib/button";
 import { IError } from "../../interfaces";
 
 export type ErrorWrapperProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -246,7 +244,7 @@ const ErrorWrapper = React.forwardRef<HTMLDivElement, ErrorWrapperProps>(
               "flex items-center justify-center flex-col w-full h-full",
               mode === "overlay"
                 ? [
-                    "absolute bg-white bg-opacity-75",
+                    "absolute bg-white/75",
                     customize?.overlayClass,
                   ].join(" ")
                 : "",

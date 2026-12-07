@@ -4,7 +4,7 @@ import { Card } from 'antd'
 function App() {
   return (
     <main className="grid min-h-screen place-items-center bg-slate-50 p-6">
-      <Card className="w-full max-w-lg shadow-sm">
+      <Card className="w-full max-w-lg shadow-xs">
         <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
           Fox UI Kit
         </p>

@@ -51,7 +51,7 @@ Default.args = {
   gapClass: "gap-5",
   backgroundImageUrl: "https://picsum.photos/500/280?grayscale",
   overlay: true,
-  overlayClass: "bg-white bg-opacity-70",
+  overlayClass: "bg-white/70",
   cardProps: {
     padding: true,
     textualBodyProps: {
@@ -78,7 +78,7 @@ Custom.args = {
   gapClass: "gap-5",
   backgroundImageUrl: "https://picsum.photos/500/280?grayscale",
   overlay: true,
-  overlayClass: "bg-white bg-opacity-70",
+  overlayClass: "bg-white/70",
   cardProps: {
     padding: true,
     textualBodyProps: {

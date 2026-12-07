@@ -44,7 +44,7 @@ const EditableTableCell = React.forwardRef<
             {children}
           </Form>
         }
-        visible={editMode}
+        open={editMode}
       >
         <CustomSpace>
           {content}

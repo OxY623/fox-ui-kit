@@ -1,6 +1,6 @@
 # Fox UI Kit — Vite + React starter
 
-Готовый минимальный проект на Vite, React, TypeScript, Tailwind CSS и Ant Design с установленной библиотекой Fox UI Kit.
+Готовый минимальный проект на Vite, React, TypeScript, Tailwind CSS 4 и Ant Design 6 с установленной библиотекой Fox UI Kit.
 
 ## Запуск
 
@@ -21,7 +21,8 @@ npm run build
 
 - `src/App.tsx` — пример использования `CButton` из `fox-ui-kit`.
 - `src/main.tsx` — точка входа; здесь подключаются reset Ant Design и Tailwind CSS.
-- `tailwind.config.cjs` — сканирует приложение и собранные файлы библиотеки, чтобы Tailwind включил используемые utility-классы.
-- `postcss.config.cjs` — запускает Tailwind и Autoprefixer.
+- `src/index.css` — подключает Tailwind 4, задаёт тему и добавляет файлы библиотеки в сканирование классов.
 
-В проекте зафиксированы совместимые major-версии Ant Design 5 и Tailwind CSS 3. Если меняете их major-версию, проверьте совместимость стилей и компонентов.
+В проекте зафиксированы совместимые major-версии Ant Design 6 и Tailwind CSS 4. Tailwind подключён через официальный Vite-плагин.
+
+Tailwind 4 требует современный браузер: Chrome 111+, Firefox 128+ или Safari 16.4+.

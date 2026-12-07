@@ -1,8 +1,10 @@
-import { notification, Spin } from "antd";
-import Select, { OptionProps, SelectProps, SelectValue,  } from "antd/lib/select";
+import { notification, Select, Spin } from "antd";
+import type { OptionProps, SelectProps, SelectValue } from "antd/lib/select";
 import Axios from "axios";
-import { Backend } from "backend-gateway";
+import BackendGateway from "backend-gateway";
 import React, { ReactNode, useEffect, useState } from "react";
+
+const { Backend } = BackendGateway
 
 export declare type SearchUrlFunc = (term?: string) => string;
 

@@ -2,7 +2,7 @@ import { Table } from "antd";
 import { TableProps } from "antd/lib/table";
 import clsx from "clsx";
 import React from "react";
-import styled from "styled-components";
+import { styled } from "styled-components";
 
 const STable = styled(Table<any>)`
   .ant-table-thead > tr > th {

@@ -1,10 +1,20 @@
 /* Сначала базовый reset для компонентов Ant Design. */
 @import 'antd/dist/reset.css';
+@import 'tailwindcss';
 
-/* Tailwind обрабатывает файлы в эти три CSS-слоя при сборке. */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-primary: #7b61ff;
+  --color-primary-50: #ffffff;
+  --color-primary-100: #ffffff;
+  --color-primary-200: #e1dbff;
+  --color-primary-300: #bfb3ff;
+  --color-primary-400: #9d8aff;
+  --color-primary-500: #7b61ff;
+  --color-primary-600: #4c29ff;
+  --color-primary-700: #2700f0;
+  --color-primary-800: #1e00b8;
+  --color-primary-900: #150080;
+}
 
 @layer components {
   .notification-button {

@@ -1,5 +1,5 @@
 import React from 'react'
-import useBreakpoint from 'antd/lib/grid/hooks/useBreakpoint'
+import { Grid } from 'antd'
 import clsx from 'clsx'
 
 export declare type ContainerProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -21,7 +21,7 @@ const Container: React.FC<ContainerProps> = React.forwardRef<
     extraLarge: 1280
   }
 
-  const bp = useBreakpoint()
+  const bp = Grid.useBreakpoint()
 
   /**
    * Get container size

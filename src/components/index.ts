@@ -11,3 +11,4 @@ export * from "./router";
 export * from "./table";
 export * from "./data-display";
 export * from "./ready-to-use";
+export { default as DesignProvider } from "./providers/DesignProvider";

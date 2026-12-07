@@ -1,6 +1,9 @@
-import confirm from "antd/lib/modal/confirm";
-import { Backend, BackendCallFuncProps } from "backend-gateway";
+import { Modal } from "antd";
+import BackendGateway from "backend-gateway";
+import type { BackendCallFuncProps } from "backend-gateway";
 import { ModalFuncProps } from "antd/lib/modal";
+
+const { Backend } = BackendGateway
 
 export declare type BackendCallConfirmFunProps = {
   callParams?: BackendCallFuncProps;
@@ -25,7 +28,7 @@ export default function useBackendCallConfirm(
   const { onOk, ...confirmPropsRest } = props.confirmProps;
 
   function process() {
-    confirm({
+    Modal.confirm({
       ...confirmPropsRest,
       onOk() {
         if (onOk) onOk();

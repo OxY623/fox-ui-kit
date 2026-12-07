@@ -2,7 +2,7 @@ import React from 'react'
 import { Modal } from 'antd'
 import { ModalProps } from 'antd/lib/modal'
 import CustomSpace from '../../disposition/FlexSpace'
-import styled from 'styled-components'
+import { styled } from 'styled-components'
 
 const SModal = styled(Modal)`
   .ant-modal-content {

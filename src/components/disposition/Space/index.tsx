@@ -1,8 +1,10 @@
-import { Obj } from "@noreajs/common";
+import NoreajsCommon from "@noreajs/common";
 import React, { ReactNode, Fragment, useContext } from "react";
 import { designContext } from "../../providers/DesignProvider";
 import Flex from "../Flex/index";
 import { FlexProps } from "../Flex/index";
+
+const { Obj } = NoreajsCommon
 
 export type SpaceProps = FlexProps & {
   /**

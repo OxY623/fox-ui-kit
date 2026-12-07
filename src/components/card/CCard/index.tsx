@@ -1,4 +1,4 @@
-import Card, { CardProps } from 'antd/lib/card'
+import { Card, type CardProps } from 'antd'
 import React from 'react'
 import FlexSpace from '../../disposition/FlexSpace'
 

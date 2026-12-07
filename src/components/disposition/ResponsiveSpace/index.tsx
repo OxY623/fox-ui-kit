@@ -1,8 +1,6 @@
 import React from 'react'
-import styled from 'styled-components'
-import { Space } from 'antd'
-import { SpaceProps } from 'antd/lib/space'
-import useBreakpoint from 'antd/lib/grid/hooks/useBreakpoint'
+import { styled } from 'styled-components'
+import { Grid, Space, type SpaceProps } from 'antd'
 const SSpace = styled(Space)``
 
 type BreackpointType = 'sm' | 'md' | 'lg' | 'xl'
@@ -14,7 +12,7 @@ export type ResponsiveSpaceProps = SpaceProps & {
 const ResponsiveSpace: React.FC<ResponsiveSpaceProps> = (props) => {
   const { children, direction, breackpoint, ...rest } = props
 
-  const bp = useBreakpoint()
+  const bp = Grid.useBreakpoint()
 
   function getBreackpoint() {
     switch (breackpoint) {

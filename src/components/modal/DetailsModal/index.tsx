@@ -1,7 +1,7 @@
 import { Button, Modal } from 'antd'
 import { ModalProps } from 'antd/lib/modal'
 import React from 'react'
-import styled from 'styled-components'
+import { styled } from 'styled-components'
 import CustomSpace from '../../disposition/FlexSpace'
 
 const SModal = styled(Modal)`

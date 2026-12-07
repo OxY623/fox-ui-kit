@@ -2,7 +2,9 @@ import { RcFile } from 'antd/lib/upload'
 import { useReducer } from 'react'
 import React from 'react'
 import moment, { MomentInput } from 'moment'
-import { Obj } from '@noreajs/common'
+import NoreajsCommon from '@noreajs/common'
+
+const { Obj } = NoreajsCommon
 
 /**
  * Convert array of object to object

@@ -1,6 +1,4 @@
-import { Button, ButtonProps, Input, InputProps } from "antd";
-import Form, { FormProps, useForm } from "antd/lib/form/Form";
-import FormItem from "antd/lib/form/FormItem";
+import { Button, Form, Input, type ButtonProps, type FormProps, type InputProps } from "antd";
 import clsx from "clsx";
 import React, { useState } from "react";
 
@@ -112,7 +110,7 @@ const FormInput = React.forwardRef<any, FormInputProps>((props, ref) => {
   } = props;
 
   // form
-  const [subscribeForm] = useForm();
+  const [subscribeForm] = Form.useForm();
 
   // initiate the current form
   const currentForm = form ?? subscribeForm;
@@ -166,7 +164,7 @@ const FormInput = React.forwardRef<any, FormInputProps>((props, ref) => {
       }}
       {...restProps}
     >
-      <FormItem
+      <Form.Item
         className={clsx([
           "flex-auto flex-grow mb-0",
           {
@@ -195,7 +193,7 @@ const FormInput = React.forwardRef<any, FormInputProps>((props, ref) => {
             />
           );
         })()}
-      </FormItem>
+      </Form.Item>
       {(() => {
         // explode button props
         const { type, size, onClick: buttonOnclick, ...restButtonProps } =

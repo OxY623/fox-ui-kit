@@ -139,7 +139,7 @@ const HeroCardImageLeft = React.forwardRef<
                 className={clsx([
                   "absolute w-full h-full",
                   {
-                    "bg-primary-500 bg-opacity-25":
+                    "bg-primary-500/25":
                       imageOverlayStyle === undefined,
                   },
                 ])}

@@ -1,9 +1,6 @@
 import React from 'react'
-import { FormProps, useForm } from 'antd/lib/form/Form'
-import { Store } from 'antd/lib/form/interface'
-import { Form } from 'antd'
-import { ModalFuncProps } from 'antd/lib/modal'
-import confirm from 'antd/lib/modal/confirm'
+import { Form, Modal, type FormProps, type ModalFuncProps } from 'antd'
+import type { Store } from 'antd/lib/form/interface'
 
 export declare type PromptConfirmProps = {
   title: React.ReactNode
@@ -18,7 +15,7 @@ const PromptConfirm: React.FC<PromptConfirmProps> = React.forwardRef<
   HTMLDivElement,
   PromptConfirmProps
 >((props, ref) => {
-  const [form] = useForm()
+  const [form] = Form.useForm()
 
   function showConfirm() {
     // explode confirm props
@@ -31,7 +28,7 @@ const PromptConfirm: React.FC<PromptConfirmProps> = React.forwardRef<
       ...confirmPropsRest
     } = props.confirmProps ?? {}
 
-    confirm({
+    Modal.confirm({
       title: title ?? props.title,
       centered: centered ?? true,
       maskClosable: maskClosable ?? false,

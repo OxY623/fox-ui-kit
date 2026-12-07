@@ -1,8 +1,10 @@
-import { Obj } from "@noreajs/common";
+import NoreajsCommon from "@noreajs/common";
 import clsx from "clsx";
 import PropTypes from "prop-types";
 import React, { useContext } from "react";
 import { designContext } from "../../providers/DesignProvider";
+
+const { Obj } = NoreajsCommon
 
 export type AvatarsProps = React.HTMLAttributes<HTMLDivElement> & {
   /**

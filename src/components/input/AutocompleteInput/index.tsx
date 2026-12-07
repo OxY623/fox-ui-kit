@@ -1,7 +1,7 @@
 import { AutoComplete } from "antd";
 import { AutoCompleteProps } from "antd/lib/auto-complete";
 import React from "react";
-import styled from "styled-components";
+import { styled } from "styled-components";
 
 const SAutocomplete = styled(AutoComplete)`
   .ant-select-selector {

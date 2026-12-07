@@ -35,48 +35,33 @@ npm install
 
 Нужен Node.js `20.19+` или `22.12+`.
 
-Установите библиотеку и её peer-зависимости. Для стартового шаблона используем Ant Design 5:
+Установите библиотеку и её peer-зависимости:
 
 ```bash
-npm install fox-ui-kit antd@^5 @ant-design/icons @noreajs/common@^1.1.4 backend-gateway@^0.0.3 axios clsx react-router-dom@^7 styled-components
-npm install -D tailwindcss@^3 postcss autoprefixer
+npm install fox-ui-kit antd@^6 @ant-design/icons@^6 @noreajs/common@^1.1.4 backend-gateway@^0.0.3 axios clsx react-router-dom@^7 styled-components
+npm install -D tailwindcss@^4 @tailwindcss/vite@^4
 ```
 
-Добавьте в `tailwind.config.cjs` сканирование классов из библиотеки:
+Добавьте Tailwind-плагин в `vite.config.ts`:
 
-```js
-module.exports = {
-  content: [
-    './index.html',
-    './src/**/*.{js,ts,jsx,tsx}',
-    './node_modules/fox-ui-kit/dist/**/*.{js,mjs}',
-  ],
-  theme: {
-    extend: {
-      colors: { primary: { DEFAULT: '#7B61FF' } },
-    },
-  },
-  plugins: [],
-};
+```ts
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
 ```
 
-Создайте `postcss.config.cjs`, чтобы Tailwind обрабатывался при сборке:
-
-```js
-module.exports = {
-  plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
-  },
-};
-```
-
-В `src/index.css` подключите Tailwind:
+В `src/index.css` подключите Tailwind и включите в сканирование файлы библиотеки:
 
 ```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@source "../node_modules/fox-ui-kit/dist";
+
+@theme {
+  --color-primary: #7b61ff;
+  --color-primary-500: #7b61ff;
+}
 ```
 
 В `src/main.tsx` импортируйте reset Ant Design и свой CSS:
@@ -122,9 +107,9 @@ Tailwind — это подход «сначала классы-утилиты»:
 <div className="flex items-center gap-3 rounded-lg bg-primary p-4 text-white">Пример блока</div>
 ```
 
-Например, `flex` включает flex-раскладку, `items-center` выравнивает содержимое по центру, `gap-3` задаёт промежуток, `p-4` — внутренний отступ, а `bg-primary` задаёт фон. В [tailwind.config.js](./tailwind.config.js) цвет `primary` настроен на `#7B61FF`.
+Например, `flex` включает flex-раскладку, `items-center` выравнивает содержимое по центру, `gap-3` задаёт промежуток, `p-4` — внутренний отступ, а `bg-primary` задаёт фон. В Tailwind 4 цвет `primary` настраивается CSS-переменной `--color-primary` внутри `@theme`.
 
-На этапе сборки Tailwind находит используемые классы в файлах, перечисленных в `content` в [tailwind.config.js](./tailwind.config.js), и генерирует для них CSS. Поэтому пишите полные имена классов в исходниках. Не собирайте их динамически по кусочкам:
+На этапе сборки Tailwind находит используемые классы в исходниках. Для файлов библиотеки, установленных в `node_modules`, добавьте директиву `@source`. Пишите полные имена классов в исходниках и не собирайте их динамически по кусочкам:
 
 ```tsx
 // Плохо: Tailwind может не найти полный класс при сканировании.
@@ -141,8 +126,8 @@ const colorClasses = {
 
 Настройка проходит через две точки:
 
-- [postcss.config.js](./postcss.config.js) запускает Tailwind и Autoprefixer во время обработки CSS.
-- [src/index.css](./src/index.css) подключает глобальные CSS-слои Tailwind. Этот файл импортируется в [src/index.tsx](./src/index.tsx), поэтому стили доступны всему приложению.
+- [vite.config.mts](./vite.config.mts) подключает официальный Vite-плагин Tailwind.
+- [src/index.css](./src/index.css) импортирует Tailwind и задаёт глобальные стили. Этот файл импортируется в [src/index.tsx](./src/index.tsx), поэтому стили доступны всему приложению.
 
 В текущем демо часть экранов, включая дашборд, оформлена обычным CSS в `App.css`; Tailwind-классы используются в компонентах и примерах Storybook. Это нормальный вариант: Tailwind не требует переписывать весь CSS.
 
@@ -186,8 +171,7 @@ import { CButton } from 'fox-ui-kit';
 [DesignProvider](./src/components/providers/DesignProvider.tsx) передаёт начальные настройки дочерним компонентам через React Context. Благодаря этому не нужно передавать одни и те же свойства через каждый уровень дерева:
 
 ```tsx
-import DesignProvider from 'fox-ui-kit/providers/DesignProvider';
-import { Flex } from 'fox-ui-kit';
+import { DesignProvider, Flex } from 'fox-ui-kit';
 
 <DesignProvider initial={{ flexProps: { gap: '1rem', items: 'center' } }}>
   <Flex>

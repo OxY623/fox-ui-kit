@@ -1,5 +1,5 @@
 import { PlusOutlined } from "@ant-design/icons";
-import { Obj } from "@noreajs/common";
+import NoreajsCommon from "@noreajs/common";
 import { Input, Tag, Tooltip, TooltipProps } from "antd";
 import { RuleObject } from "antd/lib/form";
 import { InputProps } from "antd/lib/input";
@@ -7,6 +7,8 @@ import { TagProps } from "antd/lib/tag";
 import clsx from "clsx";
 import React, { useContext, useEffect, useState } from "react";
 import { designContext } from "../../providers/DesignProvider";
+
+const { Obj } = NoreajsCommon
 
 export const TagInputValidators = {
   /**

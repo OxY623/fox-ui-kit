@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import clsx from 'clsx'
-import useBreakpoint from 'antd/lib/grid/hooks/useBreakpoint'
+import { Grid } from 'antd'
 import ReactIs from 'react-is'
 
 export declare type FlexSpaceProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -37,7 +37,7 @@ const FlexSpace = React.forwardRef<HTMLDivElement, FlexSpaceProps>(
     } = props
 
     // breakpoint
-    const bp = useBreakpoint()
+    const bp = Grid.useBreakpoint()
 
     const isBreaking = () => {
       switch (breakpoint) {

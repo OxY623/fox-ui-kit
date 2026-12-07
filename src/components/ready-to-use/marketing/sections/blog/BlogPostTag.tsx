@@ -33,7 +33,7 @@ const BlogPostTag = React.forwardRef<any, BlogPostTagProps>((props, ref) => {
           "px-3 py-1": padding === true,
           "rounded-full": rounded === true,
           border: bordered === true,
-          "shadow-sm": shadow === true,
+          "shadow-xs": shadow === true,
         },
       ])}
       {...restProps}
